@@ -5,7 +5,6 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -13,6 +12,10 @@
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
 }
+  html, body{
+    width: 100dvw;
+    height: 100dvh;
+  }
 
 a {
   font-weight: 500;
@@ -27,8 +30,8 @@ body {
   margin: 0;
   display: flex;
   place-items: center;
-  min-width: 320px;
   min-height: 100vh;
+  background-color: #1F1F1F;
 }
 
 h1 {
@@ -53,6 +56,10 @@ button:hover {
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
+}
+
+p, h1, h2, h3, h4, h5, h6, textarea, label, button, input {
+  color: #1A202C;
 }
 
 @media (prefers-color-scheme: light) {

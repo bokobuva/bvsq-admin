@@ -11,6 +11,11 @@ import Login from './components/Login/Login.tsx';
 import { ProtectedRoute } from './components/ProtectedRoute/ProtectedRoute.tsx';
 import Pricing from './components/Pricing/Pricing.tsx';
 
+import '/src/App.css';
+import AllBlogs from './components/Blog/AllBlogs.tsx';
+import BlogCategories from './components/Blog/BlogCategories.tsx';
+import CreateBlog from './components/Blog/CreateBlog.tsx';
+
 const theme = extendTheme({
   colors: colors,
   icons: icons,
@@ -21,6 +26,23 @@ const router = createBrowserRouter([
     element: <ProtectedRoute />,
     errorElement: <ErrorPage />,
     children: [
+      {
+        path: 'blog/',
+        children: [
+          {
+            path: 'all',
+            element: <AllBlogs />,
+          },
+          {
+            path: 'create',
+            element: <CreateBlog />,
+          },
+          {
+            path: 'categories',
+            element: <BlogCategories />,
+          },
+        ],
+      },
       {
         path: 'pricing',
         element: <Pricing />,

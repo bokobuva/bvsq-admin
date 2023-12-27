@@ -1,0 +1,30 @@
+import { Box } from '@chakra-ui/react';
+import * as React from 'react';
+
+const protectedOutledLayoutStyles = {
+  minWidth: '65%',
+  height: '90dvh',
+  overflowY: 'auto',
+  position: 'absolute',
+  right: '5%',
+  top: '50%',
+  translate: '0 -50%',
+  background: 'main.white',
+  borderRadius: '10px',
+  padding: '2rem',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '1.6rem',
+};
+
+interface ProtectedRouteOutletLayoutProps {
+  children: React.ReactNode;
+}
+
+const ProtectedRouteOutletLayout: React.FC<ProtectedRouteOutletLayoutProps> = ({
+  children,
+}) => {
+  return <Box sx={protectedOutledLayoutStyles}>{children}</Box>;
+};
+
+export default ProtectedRouteOutletLayout;

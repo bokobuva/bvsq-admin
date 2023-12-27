@@ -1,10 +1,10 @@
-import { Grid } from '@chakra-ui/react';
+import ProtectedRouteOutletLayout from '../common/ProtectedRouteOutletLayout/ProtectedRouteOutletLayout';
 
 const Pricing: React.FC = () => {
   return (
-    <Grid>
+    <ProtectedRouteOutletLayout>
       <h1>This is Pricing page!</h1>
-    </Grid>
+    </ProtectedRouteOutletLayout>
   );
 };
 

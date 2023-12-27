@@ -1,4 +1,5 @@
 import { Box, LinkBox, LinkOverlay, GridItem } from '@chakra-ui/react';
+import axios from 'axios';
 import {
   Accordion,
   AccordionItem,
@@ -6,176 +7,220 @@ import {
   AccordionPanel,
   AccordionIcon,
 } from '@chakra-ui/react';
+import { useNavigate } from 'react-router-dom';
+import navIcon from '../../assets/bvsq_nav_icon.png';
+import StyledButton from '../common/Button';
+
+const navigationStyles = {
+  height: '100%',
+  padding: '2rem 0',
+  display: 'flex',
+  flexDirection: 'column',
+  '&>.bvsq-logo': {
+    width: '50px',
+    margin: '0 auto 2rem auto',
+  },
+  '&>.nav-items-container': {
+    width: '100%',
+    flexGrow: '1',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    '&>.logout-container, &>.contacts-container': {
+      width: 'max-content',
+      margin: '2rem auto',
+    },
+  },
+};
 
 const Navigation: React.FC = () => {
+  const navigate = useNavigate();
+  const handleLogout = (): void => {
+    axios
+      .post('/api/logout')
+      .then((data) => {
+        if (data.status === 200) {
+          navigate('/login');
+        }
+      })
+      .catch((error) => console.log(error));
+  };
   return (
-    <GridItem className="admin-vertical-menu" rowSpan={2} colSpan={1}>
-      <img src="/static/bvsq_nav_icon.png" />
-      <LinkBox className="menu-link">
-        <LinkOverlay href="/admin/">Home</LinkOverlay>
-      </LinkBox>
-      <Accordion allowToggle>
-        <AccordionItem>
-          <h2>
-            <AccordionButton>
-              <Box as="span" flex="1" textAlign="left">
-                Blog
-              </Box>
-              <AccordionIcon />
-            </AccordionButton>
-          </h2>
-          <AccordionPanel pb={4}>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/blog">All</LinkOverlay>
-            </LinkBox>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/blog/create">Create</LinkOverlay>
-            </LinkBox>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/blog/categories">
-                Categories
-              </LinkOverlay>
-            </LinkBox>
-          </AccordionPanel>
-        </AccordionItem>
-        <AccordionItem>
-          <h2>
-            <AccordionButton>
-              <Box as="span" flex="1" textAlign="left">
-                Pricing
-              </Box>
-              <AccordionIcon />
-            </AccordionButton>
-          </h2>
-          <AccordionPanel pb={4}>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/pricing">All</LinkOverlay>
-            </LinkBox>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/pricing/create">Create</LinkOverlay>
-            </LinkBox>
-          </AccordionPanel>
-        </AccordionItem>
+    <GridItem
+      sx={navigationStyles}
+      className="admin-vertical-menu"
+      rowSpan={2}
+      colSpan={1}
+    >
+      <img src={navIcon} className="bvsq-logo" />
+      <Box className="nav-items-container">
+        <Accordion allowToggle>
+          <AccordionItem>
+            <h2>
+              <AccordionButton>
+                <Box as="span" flex="1" textAlign="left">
+                  Blog
+                </Box>
+                <AccordionIcon />
+              </AccordionButton>
+            </h2>
+            <AccordionPanel pb={4}>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/blog/all">All</LinkOverlay>
+              </LinkBox>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/blog/create">Create</LinkOverlay>
+              </LinkBox>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/blog/categories">Categories</LinkOverlay>
+              </LinkBox>
+            </AccordionPanel>
+          </AccordionItem>
+          <AccordionItem>
+            <h2>
+              <AccordionButton>
+                <Box as="span" flex="1" textAlign="left">
+                  Pricing
+                </Box>
+                <AccordionIcon />
+              </AccordionButton>
+            </h2>
+            <AccordionPanel pb={4}>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/pricing">All</LinkOverlay>
+              </LinkBox>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/pricing/create">Create</LinkOverlay>
+              </LinkBox>
+            </AccordionPanel>
+          </AccordionItem>
 
-        <AccordionItem>
-          <h2>
-            <AccordionButton>
-              <Box as="span" flex="1" textAlign="left">
-                Product
-              </Box>
-              <AccordionIcon />
-            </AccordionButton>
-          </h2>
-          <AccordionPanel pb={4}>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/product">All</LinkOverlay>
-            </LinkBox>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/product/create">Create</LinkOverlay>
-            </LinkBox>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/product/categories">
-                Categories
-              </LinkOverlay>
-            </LinkBox>
-          </AccordionPanel>
-        </AccordionItem>
+          <AccordionItem>
+            <h2>
+              <AccordionButton>
+                <Box as="span" flex="1" textAlign="left">
+                  Product
+                </Box>
+                <AccordionIcon />
+              </AccordionButton>
+            </h2>
+            <AccordionPanel pb={4}>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/product">All</LinkOverlay>
+              </LinkBox>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/product/create">Create</LinkOverlay>
+              </LinkBox>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/product/categories">Categories</LinkOverlay>
+              </LinkBox>
+            </AccordionPanel>
+          </AccordionItem>
 
-        <AccordionItem>
-          <h2>
-            <AccordionButton>
-              <Box as="span" flex="1" textAlign="left">
-                Gallery
-              </Box>
-              <AccordionIcon />
-            </AccordionButton>
-          </h2>
-          <AccordionPanel pb={4}>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/gallery">All</LinkOverlay>
-            </LinkBox>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/gallery/create">Create</LinkOverlay>
-            </LinkBox>
-          </AccordionPanel>
-        </AccordionItem>
+          <AccordionItem>
+            <h2>
+              <AccordionButton>
+                <Box as="span" flex="1" textAlign="left">
+                  Gallery
+                </Box>
+                <AccordionIcon />
+              </AccordionButton>
+            </h2>
+            <AccordionPanel pb={4}>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/gallery">All</LinkOverlay>
+              </LinkBox>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/gallery/create">Create</LinkOverlay>
+              </LinkBox>
+            </AccordionPanel>
+          </AccordionItem>
 
-        <AccordionItem>
-          <h2>
-            <AccordionButton>
-              <Box as="span" flex="1" textAlign="left">
-                Member
-              </Box>
-              <AccordionIcon />
-            </AccordionButton>
-          </h2>
-          <AccordionPanel pb={4}>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/member">All</LinkOverlay>
-            </LinkBox>
-          </AccordionPanel>
-        </AccordionItem>
+          <AccordionItem>
+            <h2>
+              <AccordionButton>
+                <Box as="span" flex="1" textAlign="left">
+                  Member
+                </Box>
+                <AccordionIcon />
+              </AccordionButton>
+            </h2>
+            <AccordionPanel pb={4}>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/member">All</LinkOverlay>
+              </LinkBox>
+            </AccordionPanel>
+          </AccordionItem>
 
-        <AccordionItem>
-          <h2>
-            <AccordionButton>
-              <Box as="span" flex="1" textAlign="left">
-                Orders
-              </Box>
-              <AccordionIcon />
-            </AccordionButton>
-          </h2>
-          <AccordionPanel pb={4}>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/order/complete">Completed</LinkOverlay>
-            </LinkBox>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/order">Pending</LinkOverlay>
-            </LinkBox>
-          </AccordionPanel>
-        </AccordionItem>
+          <AccordionItem>
+            <h2>
+              <AccordionButton>
+                <Box as="span" flex="1" textAlign="left">
+                  Orders
+                </Box>
+                <AccordionIcon />
+              </AccordionButton>
+            </h2>
+            <AccordionPanel pb={4}>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/order/complete">Completed</LinkOverlay>
+              </LinkBox>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/order">Pending</LinkOverlay>
+              </LinkBox>
+            </AccordionPanel>
+          </AccordionItem>
 
-        <AccordionItem>
-          <h2>
-            <AccordionButton>
-              <Box as="span" flex="1" textAlign="left">
-                Ranks
-              </Box>
-              <AccordionIcon />
-            </AccordionButton>
-          </h2>
-          <AccordionPanel pb={4}>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/rank">All</LinkOverlay>
-            </LinkBox>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/rank/create">Create</LinkOverlay>
-            </LinkBox>
-          </AccordionPanel>
-        </AccordionItem>
+          <AccordionItem>
+            <h2>
+              <AccordionButton>
+                <Box as="span" flex="1" textAlign="left">
+                  Ranks
+                </Box>
+                <AccordionIcon />
+              </AccordionButton>
+            </h2>
+            <AccordionPanel pb={4}>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/rank">All</LinkOverlay>
+              </LinkBox>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/rank/create">Create</LinkOverlay>
+              </LinkBox>
+            </AccordionPanel>
+          </AccordionItem>
 
-        <AccordionItem>
-          <h2>
-            <AccordionButton>
-              <Box as="span" flex="1" textAlign="left">
-                Reasons
-              </Box>
-              <AccordionIcon />
-            </AccordionButton>
-          </h2>
-          <AccordionPanel pb={4}>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/reason">All</LinkOverlay>
-            </LinkBox>
-            <LinkBox className="menu-link">
-              <LinkOverlay href="/admin/reason/create">Create</LinkOverlay>
-            </LinkBox>
-          </AccordionPanel>
-        </AccordionItem>
-      </Accordion>
-      <LinkBox className="menu-link">
-        <LinkOverlay href="/admin/contact">Contacts</LinkOverlay>
-      </LinkBox>
+          <AccordionItem>
+            <h2>
+              <AccordionButton>
+                <Box as="span" flex="1" textAlign="left">
+                  Reasons
+                </Box>
+                <AccordionIcon />
+              </AccordionButton>
+            </h2>
+            <AccordionPanel pb={4}>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/reason">All</LinkOverlay>
+              </LinkBox>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/reason/create">Create</LinkOverlay>
+              </LinkBox>
+            </AccordionPanel>
+          </AccordionItem>
+        </Accordion>
+        <LinkBox className="menu-link contacts-container">
+          <LinkOverlay href="/contact">Contacts</LinkOverlay>
+        </LinkBox>
+        <LinkBox className="menu-link logout-container">
+          <StyledButton
+            variant="solid"
+            onClick={handleLogout}
+            type="button"
+            text={'logout'}
+          />
+        </LinkBox>
+      </Box>
     </GridItem>
   );
 };
