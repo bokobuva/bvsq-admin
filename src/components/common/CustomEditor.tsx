@@ -1,0 +1,47 @@
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-nocheck
+import { Box } from '@chakra-ui/react';
+import { CKEditor } from '@ckeditor/ckeditor5-react';
+import ClassicEditor from 'src/ckeditor';
+
+const customEditorStyles = {
+  '& .ck-content': {
+    'h1, h2, h3, h4, h5, h6': {
+      fontSize: 'bokoKakoKeKaze',
+      fontWeight: 'bokoKakoKeKaze',
+    },
+  },
+};
+
+interface CustomEditorProps {
+  data: string;
+  onChange: (data: string) => void;
+}
+
+const CustomEditor = ({ onChange, data }: CustomEditorProps) => {
+  //   const editorRef = useRef();
+
+  return (
+    <Box sx={customEditorStyles}>
+      <CKEditor
+        editor={ClassicEditor}
+        data={data}
+        onReady={(editor) => {
+          // You can store the "editor" and use when it is needed.
+          console.log('Editor is ready to use!', editor);
+        }}
+        onChange={(event, editor) => {
+          onChange(editor.data.get());
+        }}
+        onBlur={(event, editor) => {
+          console.log('Blur.', editor);
+        }}
+        onFocus={(event, editor) => {
+          console.log('Focus.', editor);
+        }}
+      />
+    </Box>
+  );
+};
+
+export default CustomEditor;

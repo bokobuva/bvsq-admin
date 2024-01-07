@@ -1,29 +1,68 @@
-import { Heading, Table, Th, Thead, Tr } from '@chakra-ui/react';
+import {
+  Heading,
+  Table,
+  Tbody,
+  Td,
+  Text,
+  Th,
+  Thead,
+  Tr,
+} from '@chakra-ui/react';
 import ProtectedRouteOutletLayout from '../common/ProtectedRouteOutletLayout/ProtectedRouteOutletLayout';
-import { useEffect } from 'react';
 import axios from 'axios';
 import StyledInput from '../common/Input';
 import { FieldValues, useForm } from 'react-hook-form';
 import StyledButton from '../common/Button';
+import { deleteBlogCategory } from 'src/service/blogs';
+import { useEffect, useState } from 'react';
+import { useGetCategories } from 'src/hooks/useGetProductCategories';
+import {
+  BLOG_CATEGORIES_ROUTE,
+  buildBlogCategoryRoute,
+} from 'src/routes/routes';
+
+const blogCategoriesStyles = {
+  form: {
+    display: 'flex',
+    alignItems: 'flex-end',
+    gap: '1rem',
+  },
+};
 
 const BlogCategories: React.FC = () => {
   //   const [allBlogs, setAllBlogs] = useState();
   const { register, handleSubmit } = useForm();
+  const { categories, categoriesError, getCategories } = useGetCategories(
+    BLOG_CATEGORIES_ROUTE
+  );
+  const [deleteBlogId, setDeleteBlogId] = useState<string | undefined>();
+  const [deleteBlogError, setDeleteBlogError] = useState<string | undefined>();
 
   useEffect(() => {
-    axios
-      .get('/api/blog-categories')
-      .then((response) => console.log(response))
-      .catch((error) => console.log(error));
-  });
+    if (deleteBlogId) {
+      deleteBlogCategory(
+        buildBlogCategoryRoute(deleteBlogId),
+        () => {
+          getCategories();
+          setDeleteBlogId(undefined);
+        },
+        () => {
+          setDeleteBlogError('There was an error deleting the category');
+          setDeleteBlogId(undefined);
+        }
+      );
+    }
+  }, [deleteBlogId]);
 
   const handleCreateNewCategory = (data: FieldValues) => {
     return axios
-      .post('/api/blog-categories', {
+      .post(BLOG_CATEGORIES_ROUTE, {
         name: data.name,
       })
       .then((response) => {
-        console.log(response);
+        if (response.status === 200) {
+          getCategories();
+        }
       })
 
       .catch((error) => {
@@ -31,7 +70,7 @@ const BlogCategories: React.FC = () => {
       });
   };
   return (
-    <ProtectedRouteOutletLayout>
+    <ProtectedRouteOutletLayout sx={blogCategoriesStyles}>
       <Heading>Create new Blog category</Heading>
       <form onSubmit={handleSubmit((data) => handleCreateNewCategory(data))}>
         <StyledInput
@@ -40,17 +79,45 @@ const BlogCategories: React.FC = () => {
           register={register}
           name="name"
         />
-        <StyledButton text="Create" type="submit" variant="transparent" />
+        <StyledButton text="Create" type="submit" variant="solid" />
       </form>
       <Heading>All Blog categories</Heading>
-      <Table>
-        <Thead>
-          <Tr>
-            <Th>Name</Th>
-            <Th>Action</Th>
-          </Tr>
-        </Thead>
-      </Table>
+      {categories?.length && categories?.length > 0 && (
+        <Table>
+          <Thead>
+            <Tr>
+              <Th>Id</Th>
+              <Th>Name</Th>
+              <Th>Created At</Th>
+              <Th>Updated At</Th>
+              <Th>Action</Th>
+            </Tr>
+          </Thead>
+          <Tbody>
+            {categories?.map((category) => {
+              const categoryValues = Object.values(category);
+              return (
+                <Tr key={category.id}>
+                  <>
+                    {categoryValues.map((value, index) => (
+                      <Td key={index}>{value}</Td>
+                    ))}
+                    <Td>
+                      <StyledButton
+                        type="button"
+                        text="Delete"
+                        variant="transparent"
+                        onClick={() => setDeleteBlogId(category.id.toString())}
+                      />
+                    </Td>
+                  </>
+                </Tr>
+              );
+            })}
+          </Tbody>
+        </Table>
+      )}
+      {categoriesError && <Text>{categoriesError || deleteBlogError}</Text>}
     </ProtectedRouteOutletLayout>
   );
 };

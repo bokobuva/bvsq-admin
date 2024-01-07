@@ -30,6 +30,21 @@ const navigationStyles = {
       width: 'max-content',
       margin: '2rem auto',
     },
+    '.button-accordion': {
+      display: 'flex',
+      alignItems: 'center',
+      width: '100%',
+      outline: '2px solid transparent',
+      outlineOffset: '2px',
+      fontSize: '16px',
+      paddingInlineStart: '1rem',
+      paddingInlineEnd: '1rem',
+      paddingTop: '0.5rem',
+      paddingBottom: '0.5rem',
+      borderTopWidth: '1px',
+      borderColor: 'inherit',
+      overflowAnchor: 'none',
+    },
   },
 };
 
@@ -117,24 +132,9 @@ const Navigation: React.FC = () => {
             </AccordionPanel>
           </AccordionItem>
 
-          <AccordionItem>
-            <h2>
-              <AccordionButton>
-                <Box as="span" flex="1" textAlign="left">
-                  Gallery
-                </Box>
-                <AccordionIcon />
-              </AccordionButton>
-            </h2>
-            <AccordionPanel pb={4}>
-              <LinkBox className="menu-link">
-                <LinkOverlay href="/gallery">All</LinkOverlay>
-              </LinkBox>
-              <LinkBox className="menu-link">
-                <LinkOverlay href="/gallery/create">Create</LinkOverlay>
-              </LinkBox>
-            </AccordionPanel>
-          </AccordionItem>
+          <LinkBox className="menu-link button-accordion">
+            <LinkOverlay href="/gallery">Gallery</LinkOverlay>
+          </LinkBox>
 
           <AccordionItem>
             <h2>

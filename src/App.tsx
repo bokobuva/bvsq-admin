@@ -9,6 +9,7 @@ const App: React.FC = () => {
       <Route path="/login" element={<Login />} />
       <Route element={<ProtectedRoute />}>
         <Route path="/pricing" element={<Pricing />} />
+        <Route path="/pricing" element={<Pricing />} />
         {/* Handle other routes */}
       </Route>
     </Routes>

@@ -1,4 +1,4 @@
-import { Box } from '@chakra-ui/react';
+import { Box, SystemStyleObject } from '@chakra-ui/react';
 import * as React from 'react';
 
 const protectedOutledLayoutStyles = {
@@ -19,12 +19,14 @@ const protectedOutledLayoutStyles = {
 
 interface ProtectedRouteOutletLayoutProps {
   children: React.ReactNode;
+  sx?: SystemStyleObject;
 }
 
 const ProtectedRouteOutletLayout: React.FC<ProtectedRouteOutletLayoutProps> = ({
   children,
+  sx,
 }) => {
-  return <Box sx={protectedOutledLayoutStyles}>{children}</Box>;
+  return <Box sx={{ ...protectedOutledLayoutStyles, ...sx }}>{children}</Box>;
 };
 
 export default ProtectedRouteOutletLayout;

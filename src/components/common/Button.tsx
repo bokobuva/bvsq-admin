@@ -6,23 +6,26 @@ const buttonStyles = {
   },
   transparent: {
     backgroundColor: 'transparent',
-    border: '1px solid darkGrey',
+    border: '1px solid',
+    borderColor: ' main.armyGreenDark',
     '&:hover': {
       outline: 'none',
-      border: '1px solid darkGrey',
-      boxShadow: '0px 0px 2px 2px darkGrey',
-      backgroundColor: 'transparent',
+      color: 'white',
+      background: 'main.armyGreenDark',
+      border: '1px solid transparent',
     },
   },
   solid: {
     color: 'white',
     background: 'main.armyGreenDark',
-    border: 'none',
+    border: '1px solid transparent',
     '&:hover': {
       outline: 'none',
-      border: '1px solid darkGrey',
-      boxShadow: '0px 0px 2px 2px darkGrey',
+      border: '1px solid',
+      borderColor: ' main.armyGreenDark',
+      boxShadow: 'none',
       backgroundColor: 'transparent',
+      color: 'main.armyGreenDark',
     },
   },
 };
