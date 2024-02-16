@@ -29,3 +29,31 @@ export interface SelectOption {
   id: number;
   name: string;
 }
+
+export interface BlogPostRaw {
+  category_id: number;
+  category: CategoryRaw;
+  excerpt: string;
+  id: number;
+  thumbnail: string;
+  html: string;
+  title: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BlogPost {
+  category: string;
+  categoryId: number;
+  excerpt: string;
+  id: number;
+  thumbnail: string;
+  html: string;
+  title: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ReactHookFormValidationObject {
+  required?: string;
+}

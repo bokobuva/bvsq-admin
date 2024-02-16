@@ -5,7 +5,7 @@ import {
   SystemStyleObject,
 } from '@chakra-ui/react';
 import { FieldValues, UseFormRegister } from 'react-hook-form';
-import { SelectOption } from 'src/types';
+import { ReactHookFormValidationObject, SelectOption } from 'src/types';
 
 const inputStyles = {
   '&>input': { backgroundColor: 'transparent', border: '1px solid darkGrey' },
@@ -16,7 +16,9 @@ interface StyledSelectProps {
   options: SelectOption[];
   styles?: SystemStyleObject;
   register: UseFormRegister<FieldValues>;
+  selectedOptionId?: number;
   name: string;
+  validation: ReactHookFormValidationObject;
 }
 
 const StyledSelect = ({
@@ -25,15 +27,25 @@ const StyledSelect = ({
   styles,
   name,
   register,
+  validation,
 }: StyledSelectProps) => {
   return (
     <FormControl sx={{ ...inputStyles, ...styles }}>
       <FormLabel>{label}</FormLabel>
-      <Select {...register(name)}>
+      <Select
+        {...register(name, validation && validation)}
+        // value={selectedOptionId}
+        placeholder={'Select a category'}
+      >
         {options?.length &&
           options?.length > 0 &&
-          options.map((option) => (
-            <option key={option.id} id={option.id.toString()} value={option.id}>
+          options?.map((option) => (
+            <option
+              key={option.id}
+              id={option.id.toString()}
+              value={option.id}
+              // selected={selectedOptionId === option.id}
+            >
               {option.name}
             </option>
           ))}

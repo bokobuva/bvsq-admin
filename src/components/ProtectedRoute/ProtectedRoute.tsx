@@ -49,7 +49,6 @@ export const ProtectedRoute = () => {
   }, []);
 
   useEffect(() => {
-    console.log('admin:', store.admin);
     if (store.admin.name === '') {
       navigate('/login');
     }

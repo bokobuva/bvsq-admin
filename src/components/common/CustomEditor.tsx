@@ -5,6 +5,9 @@ import { CKEditor } from '@ckeditor/ckeditor5-react';
 import ClassicEditor from 'src/ckeditor';
 
 const customEditorStyles = {
+  '& .ck-reset_all': {
+    fontSize: 'inherit',
+  },
   '& .ck-content': {
     'h1, h2, h3, h4, h5, h6': {
       fontSize: 'bokoKakoKeKaze',

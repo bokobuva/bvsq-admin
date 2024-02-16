@@ -2,6 +2,7 @@ import { Box, SystemStyleObject } from '@chakra-ui/react';
 import * as React from 'react';
 
 const protectedOutledLayoutStyles = {
+  maxWidth: '65%',
   minWidth: '65%',
   height: '90dvh',
   overflowY: 'auto',

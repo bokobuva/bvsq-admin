@@ -13,7 +13,7 @@ import axios from 'axios';
 import StyledInput from '../common/Input';
 import { FieldValues, useForm } from 'react-hook-form';
 import StyledButton from '../common/Button';
-import { deleteBlogCategory } from 'src/service/blogs';
+import { handleDeleteEntity } from 'src/service/blogs';
 import { useEffect, useState } from 'react';
 import { useGetCategories } from 'src/hooks/useGetProductCategories';
 import {
@@ -40,7 +40,7 @@ const BlogCategories: React.FC = () => {
 
   useEffect(() => {
     if (deleteBlogId) {
-      deleteBlogCategory(
+      handleDeleteEntity(
         buildBlogCategoryRoute(deleteBlogId),
         () => {
           getCategories();

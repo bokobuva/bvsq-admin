@@ -25,3 +25,7 @@ export const deleteCategory = (
     .then((response) => deleteCategorySuccessCallback(response))
     .catch((error) => deleteCategoryErrorCallback(error));
 };
+
+export const createImageSrc = (src: string): string => {
+  return `/cdn/${src}`;
+};

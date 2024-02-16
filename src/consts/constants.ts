@@ -7,3 +7,5 @@ export const INITIAL_USER: Admin = {
   last_active: '',
   role: '',
 };
+
+export const SHORT_DESCRIPTION_MAX_LENGTH = 255;
