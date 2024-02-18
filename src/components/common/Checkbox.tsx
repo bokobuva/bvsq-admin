@@ -1,9 +1,4 @@
-import {
-  Checkbox,
-  FormControl,
-  SystemStyleObject,
-  useTheme,
-} from '@chakra-ui/react';
+import { Checkbox, FormControl, SystemStyleObject } from '@chakra-ui/react';
 import { FieldValues, UseFormRegister } from 'react-hook-form';
 
 const checkboxStyles = {
@@ -19,6 +14,7 @@ interface StyledCheckboxProps {
   register: UseFormRegister<FieldValues>;
   name: string;
   isInvalid?: boolean;
+  value: boolean;
 }
 
 const StyledCheckbox = ({
@@ -27,15 +23,14 @@ const StyledCheckbox = ({
   styles,
   name,
   register,
+  value,
 }: StyledCheckboxProps) => {
-  const theme = useTheme();
-  console.log(theme);
   return (
     <FormControl sx={{ ...checkboxStyles, ...styles }}>
       <Checkbox
-        {...register(name)}
+        {...register(name, { value: value })}
         isInvalid={isInvalid}
-        // colorScheme={theme.colors.main.armyGreenLight}
+        isChecked={value}
         colorScheme="green"
       >
         {label}

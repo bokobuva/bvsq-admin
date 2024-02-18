@@ -19,7 +19,7 @@ interface StyledInputProps {
   name: string;
   defaultValue?: string;
   maxLength?: number;
-  validation?: ReactHookFormValidationObject;
+  validation?: ReactHookFormValidationObject | object;
 }
 
 const StyledInput = ({
@@ -30,16 +30,19 @@ const StyledInput = ({
   maxLength,
   register,
   defaultValue,
-  validation,
+  validation = {},
 }: StyledInputProps) => {
   return (
     <FormControl sx={{ ...inputStyles, ...styles }}>
       <FormLabel>{label}</FormLabel>
       <Input
         type={type}
-        {...register(name, validation && validation)}
+        {...register(name, {
+          ...validation,
+          value: defaultValue,
+        })}
         maxLength={maxLength}
-        defaultValue={defaultValue}
+        // defaultValue={defaultValue}
       />
     </FormControl>
   );

@@ -27,7 +27,12 @@ const createBlogStyles = {
 
 const CreateBlog: React.FC = () => {
   //   const [allBlogs, setAllBlogs] = useState();
-  const { register, handleSubmit } = useForm();
+  const [unregisteredInputError, setUnregisteredInputError] = useState({
+    description: '',
+    thumbnail: '',
+  });
+  const [createProductResponse, setCreateProductResponse] =
+    useState<string>('');
   const [thumbnail, setThumbnail] = useState<string | ArrayBuffer | null>();
   const [blogContent, setBlogContent] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -42,6 +47,17 @@ const CreateBlog: React.FC = () => {
         .then((response) => response.data)
         .catch((error) => error.message),
   });
+  const form = useForm<FieldValues>({
+    values: {
+      title: blogPostEditable?.title,
+      thumbnail: blogPostEditable?.thumbnail,
+      excerpt: blogPostEditable?.excerpt,
+      category_id: blogPostEditable?.category_id,
+      html: blogPostEditable?.html,
+    },
+  });
+  const { register, handleSubmit, formState } = form;
+  const { errors } = formState;
 
   const onChangeThumbnail = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files || !e.target.files[0]) return;
@@ -55,8 +71,30 @@ const CreateBlog: React.FC = () => {
   const handleInputButtonClick = () => {
     fileInputRef.current?.click();
   };
-
   const handleCreateBlogPost = (newBlogData: FieldValues) => {
+    if (!thumbnail && !blogPostEditable?.thumbnail) {
+      return setUnregisteredInputError({
+        ...unregisteredInputError,
+        thumbnail: 'Main product image is required',
+      });
+    } else {
+      setUnregisteredInputError({
+        ...unregisteredInputError,
+        thumbnail: '',
+      });
+    }
+
+    if (!blogContent && !blogPostEditable?.html) {
+      return setUnregisteredInputError({
+        ...unregisteredInputError,
+        description: 'Product description is required',
+      });
+    } else {
+      setUnregisteredInputError({
+        ...unregisteredInputError,
+        description: '',
+      });
+    }
     axios
       .post(blogId ? buildBlogRoute(blogId) : BLOGS_ROUTE, {
         ...newBlogData,
@@ -70,8 +108,8 @@ const CreateBlog: React.FC = () => {
           : blogPostEditable.excerpt,
         html: blogContent,
       })
-      .then((response) => console.log(response))
-      .catch((error) => console.log(error));
+      .then((response) => setCreateProductResponse(response.data?.message))
+      .catch((error) => setCreateProductResponse(error.data?.message));
   };
 
   const { data: categories } = useQuery({
@@ -94,7 +132,11 @@ const CreateBlog: React.FC = () => {
           name="title"
           register={register}
           defaultValue={isBlogPostEditable && blogPostEditable?.title}
+          validation={{ required: 'Title field is required' }}
         />
+        <p>
+          {typeof errors.title?.message === 'string' && errors.title?.message}
+        </p>
         <Box>
           <FormLabel>Thumbnail</FormLabel>
           <input
@@ -126,6 +168,7 @@ const CreateBlog: React.FC = () => {
             />
           )}
         </Box>
+        <p>{unregisteredInputError?.thumbnail}</p>
         <StyledInput
           label="Short description"
           type="text"
@@ -133,20 +176,28 @@ const CreateBlog: React.FC = () => {
           maxLength={SHORT_DESCRIPTION_MAX_LENGTH}
           register={register}
           defaultValue={isBlogPostEditable && blogPostEditable?.excerpt}
+          validation={{ required: 'Short Description field is required' }}
         />
+        <p>
+          {typeof errors.excerpt?.message === 'string' &&
+            errors.excerpt?.message}
+        </p>
         <StyledSelect
           label="Category"
           options={categories}
           register={register}
           name={'category_id'}
           selectedOptionId={isBlogPostEditable && blogPostEditable.category_id}
+          validation={{ required: 'Category field is required' }}
         />
         <CustomEditor
           onChange={(data) => setBlogContent(data)}
           data={blogId && blogPostEditable ? blogPostEditable.html : ''}
         />
+        <p>{unregisteredInputError?.description}</p>
         <StyledButton text="Create blog" type="submit" variant="solid" />
       </form>
+      <p>{createProductResponse}</p>
     </ProtectedRouteOutletLayout>
   );
 };

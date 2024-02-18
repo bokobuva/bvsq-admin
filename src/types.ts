@@ -54,6 +54,36 @@ export interface BlogPost {
   updatedAt: string;
 }
 
+export interface ProductRaw {
+  category: CategoryRaw;
+  category_id: number;
+  stock: number;
+  id: number;
+  thumbnail: string;
+  description: string;
+  images: [];
+  name: string;
+  price: number;
+  is_featured: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Product {
+  category: string;
+  categoryId: number;
+  stock: number;
+  id: number;
+  thumbnail: string;
+  description: string;
+  images: [];
+  name: string;
+  price: number;
+  isFeatured: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface ReactHookFormValidationObject {
   required?: string;
 }

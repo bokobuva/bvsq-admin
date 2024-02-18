@@ -11,13 +11,14 @@ import {
 } from '@chakra-ui/react';
 import ProtectedRouteOutletLayout from '../common/ProtectedRouteOutletLayout/ProtectedRouteOutletLayout';
 import axios from 'axios';
-import { blogPostMapper, handleDeleteEntity } from 'src/service/blogs';
+import { blogPostMapper } from 'src/service/blogs';
 import { useQuery } from '@tanstack/react-query';
 import { BLOGS_ROUTE, buildBlogRoute } from 'src/routes/routes';
 import StyledButton from '../common/Button';
 import { BlogPost } from 'src/types';
 import { Link } from 'react-router-dom';
 import { buildEditBlogPath } from 'src/routes/paths';
+import { handleDeleteEntity } from 'src/service/globalService';
 
 const allBlogsStyles = {
   table: {

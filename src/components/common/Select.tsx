@@ -28,12 +28,16 @@ const StyledSelect = ({
   name,
   register,
   validation,
+  selectedOptionId,
 }: StyledSelectProps) => {
   return (
     <FormControl sx={{ ...inputStyles, ...styles }}>
       <FormLabel>{label}</FormLabel>
       <Select
-        {...register(name, validation && validation)}
+        {...register(name, {
+          ...validation,
+          value: selectedOptionId,
+        })}
         // value={selectedOptionId}
         placeholder={'Select a category'}
       >

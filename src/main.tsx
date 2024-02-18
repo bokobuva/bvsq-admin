@@ -18,6 +18,7 @@ import CreateBlog from './components/Blog/CreateBlog.tsx';
 import ProductCategories from './components/Product/ProductCategories.tsx';
 import Gallery from './components/Gallery/Gallery.tsx';
 import ProductCreate from './components/Product/ProductCreate.tsx';
+import AllProducts from './components/Product/AllProducts.tsx';
 const theme = extendTheme({
   colors: colors,
   icons: icons,
@@ -59,6 +60,8 @@ const router = createBrowserRouter([
         children: [
           { path: 'categories', element: <ProductCategories /> },
           { path: 'create', element: <ProductCreate /> },
+          { path: 'edit/:productId', element: <ProductCreate /> },
+          { path: 'all', element: <AllProducts /> },
         ],
       },
       {

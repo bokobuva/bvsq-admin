@@ -1,4 +1,3 @@
-import axios, { AxiosError, AxiosResponse } from 'axios';
 import { BlogPost, BlogPostRaw } from 'src/types';
 
 export const blogPostMapper = (blogPosts: BlogPostRaw[]): BlogPost[] | [] => {
@@ -13,17 +12,4 @@ export const blogPostMapper = (blogPosts: BlogPostRaw[]): BlogPost[] | [] => {
     return mappedBlogPosts;
   }
   return [];
-};
-
-export const handleDeleteEntity = (
-  route: string,
-  deleteEntitySuccessCallback: (
-    deleteEntityResponse: AxiosResponse<unknown>
-  ) => void,
-  deleteEntityErrorCallback: (deleteEntityError: AxiosError) => void
-): void => {
-  axios
-    .delete(route)
-    .then((response) => deleteEntitySuccessCallback(response))
-    .catch((error) => deleteEntityErrorCallback(error));
 };

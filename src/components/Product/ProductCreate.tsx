@@ -12,7 +12,7 @@ import { useQuery } from '@tanstack/react-query';
 import { FieldValues, useForm } from 'react-hook-form';
 import StyledCheckbox from '../common/Checkbox';
 import StyledSelect from '../common/Select';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import StyledButton from '../common/Button';
 import { createImageSrc } from 'src/service/globalService';
 import CustomEditor from '../common/CustomEditor';
@@ -34,9 +34,6 @@ const ProductCreateStyles = {
 
 const ProductCreate: React.FC = () => {
   const { productId } = useParams();
-  const form = useForm<FieldValues>();
-  const { register, handleSubmit, control, formState } = form;
-  const { errors } = formState;
   const [unregisteredInputError, setUnregisteredInputError] = useState({
     description: '',
     thumbnail: '',
@@ -52,12 +49,27 @@ const ProductCreate: React.FC = () => {
   const { data: productEditable } = useQuery({
     queryKey: ['productEditable', productId],
     queryFn: () =>
-      productId &&
-      axios
-        .get(buildProductRoute(productId))
-        .then((response) => response.data)
-        .catch((error) => error.message),
+      productId
+        ? axios
+            .get(buildProductRoute(productId))
+            .then((response) => response.data)
+            .catch((error) => error.message)
+        : '',
   });
+  const form = useForm<FieldValues>({
+    values: {
+      name: productEditable?.name,
+      price: productEditable?.price,
+      stock: productEditable?.stock,
+      is_featured: productEditable?.is_featured,
+      category_id: productEditable?.category_id,
+      thumbnail: productEditable?.thumbnail,
+      images: productEditable?.images,
+      description: productEditable?.description,
+    },
+  });
+  const { register, handleSubmit, control, formState } = form;
+  const { errors } = formState;
 
   const { data: productCategories } = useQuery({
     queryKey: ['productCategories'],
@@ -69,7 +81,9 @@ const ProductCreate: React.FC = () => {
   });
 
   const handleCreateProduct = async (newProductData: FieldValues) => {
-    if (!thumbnail || productEditable?.thumbnail) {
+    console.log('thumbnail: ', thumbnail);
+    console.log('Product editable thumbnail: ', productEditable?.thumbnail);
+    if (!thumbnail && !productEditable?.thumbnail) {
       return setUnregisteredInputError({
         ...unregisteredInputError,
         thumbnail: 'Main product image is required',
@@ -81,7 +95,7 @@ const ProductCreate: React.FC = () => {
       });
     }
 
-    if (!productDescription) {
+    if (!productDescription && !productEditable?.description) {
       return setUnregisteredInputError({
         ...unregisteredInputError,
         description: 'Product description is required',
@@ -169,11 +183,6 @@ const ProductCreate: React.FC = () => {
   const isProductEditable = productId && productEditable;
   const imagesToRender = isProductEditable ? productEditable.images : images;
 
-  useEffect(() => {
-    console.log(images);
-  }, [images]);
-
-  console.log(errors.name?.message);
   return (
     <ProtectedRouteOutletLayout sx={ProductCreateStyles}>
       <Heading>{isProductEditable ? 'Edit the' : 'Create a'} product</Heading>
@@ -187,7 +196,6 @@ const ProductCreate: React.FC = () => {
           type="text"
           name="name"
           register={register}
-          defaultValue={isProductEditable && productEditable?.name}
           validation={{ required: 'Name field is required' }}
         />
         <p>
@@ -198,7 +206,6 @@ const ProductCreate: React.FC = () => {
           type="text"
           name="price"
           register={register}
-          defaultValue={isProductEditable ? productEditable?.price : ''}
           validation={{ required: 'Price field is required' }}
         />
         {typeof errors.price?.message === 'string' && errors.price?.message}
@@ -207,7 +214,6 @@ const ProductCreate: React.FC = () => {
           type="text"
           name="stock"
           register={register}
-          defaultValue={isProductEditable ? productEditable?.stock : ''}
           validation={{ required: 'Stock count field is required' }}
         />
         {typeof errors.stock?.message === 'string' && errors.stock?.message}
@@ -215,6 +221,7 @@ const ProductCreate: React.FC = () => {
           label="Set as featured"
           name="featured"
           register={register}
+          value={productEditable?.is_featured}
         />
         <StyledSelect
           label="Category"
@@ -307,7 +314,7 @@ const ProductCreate: React.FC = () => {
         </Box>
         <CustomEditor
           onChange={(data) => setProductDescription(data)}
-          data={productId && productEditable ? productEditable.html : ''}
+          data={productId && productEditable ? productEditable.description : ''}
         />
         <p>{unregisteredInputError?.description}</p>
         <StyledButton

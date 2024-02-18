@@ -29,3 +29,16 @@ export const deleteCategory = (
 export const createImageSrc = (src: string): string => {
   return `/cdn/${src}`;
 };
+
+export const handleDeleteEntity = (
+  route: string,
+  deleteEntitySuccessCallback: (
+    deleteEntityResponse: AxiosResponse<unknown>
+  ) => void,
+  deleteEntityErrorCallback: (deleteEntityError: AxiosError) => void
+): void => {
+  axios
+    .delete(route)
+    .then((response) => deleteEntitySuccessCallback(response))
+    .catch((error) => deleteEntityErrorCallback(error));
+};
