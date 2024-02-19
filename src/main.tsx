@@ -9,7 +9,6 @@ import icons from 'src/theme/icons';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Login from './components/Login/Login.tsx';
 import { ProtectedRoute } from './components/ProtectedRoute/ProtectedRoute.tsx';
-import Pricing from './components/Pricing/Pricing.tsx';
 
 import '/src/App.css';
 import AllBlogs from './components/Blog/AllBlogs.tsx';
@@ -19,6 +18,12 @@ import ProductCategories from './components/Product/ProductCategories.tsx';
 import Gallery from './components/Gallery/Gallery.tsx';
 import ProductCreate from './components/Product/ProductCreate.tsx';
 import AllProducts from './components/Product/AllProducts.tsx';
+import AllRanks from './components/Rank/AllRanks.tsx';
+import CreateRank from './components/Rank/CreateRank.tsx';
+import AllReasons from './components/Reason/AllReasons.tsx';
+import CreateReason from './components/Reason/CreateReason.tsx';
+import CreatePricing from './components/Pricing/CreatePricing.tsx';
+import AllPricings from './components/Pricing/AllPricings.tsx';
 const theme = extendTheme({
   colors: colors,
   icons: icons,
@@ -51,9 +56,12 @@ const router = createBrowserRouter([
         ],
       },
       {
-        path: 'pricing',
-        element: <Pricing />,
-        // loader: teamLoader,
+        path: 'pricings',
+        children: [
+          { path: 'create', element: <CreatePricing /> },
+          { path: 'edit/:pricingId', element: <CreatePricing /> },
+          { path: 'all', element: <AllPricings /> },
+        ],
       },
       {
         path: 'product',
@@ -67,6 +75,22 @@ const router = createBrowserRouter([
       {
         path: 'gallery',
         element: <Gallery />,
+      },
+      {
+        path: 'ranks',
+        children: [
+          { path: 'all', element: <AllRanks /> },
+          { path: 'create', element: <CreateRank /> },
+          { path: 'edit/:rankId', element: <CreateRank /> },
+        ],
+      },
+      {
+        path: 'reasons',
+        children: [
+          { path: 'all', element: <AllReasons /> },
+          { path: 'create', element: <CreateReason /> },
+          { path: 'edit/:reasonId', element: <CreateReason /> },
+        ],
       },
     ],
   },

@@ -102,10 +102,10 @@ const Navigation: React.FC = () => {
             </h2>
             <AccordionPanel pb={4}>
               <LinkBox className="menu-link">
-                <LinkOverlay href="/pricing">All</LinkOverlay>
+                <LinkOverlay href="/pricings/all">All</LinkOverlay>
               </LinkBox>
               <LinkBox className="menu-link">
-                <LinkOverlay href="/pricing/create">Create</LinkOverlay>
+                <LinkOverlay href="/pricings/create">Create</LinkOverlay>
               </LinkBox>
             </AccordionPanel>
           </AccordionItem>
@@ -182,10 +182,10 @@ const Navigation: React.FC = () => {
             </h2>
             <AccordionPanel pb={4}>
               <LinkBox className="menu-link">
-                <LinkOverlay href="/rank">All</LinkOverlay>
+                <LinkOverlay href="/ranks/all">All</LinkOverlay>
               </LinkBox>
               <LinkBox className="menu-link">
-                <LinkOverlay href="/rank/create">Create</LinkOverlay>
+                <LinkOverlay href="/ranks/create">Create</LinkOverlay>
               </LinkBox>
             </AccordionPanel>
           </AccordionItem>
@@ -201,10 +201,10 @@ const Navigation: React.FC = () => {
             </h2>
             <AccordionPanel pb={4}>
               <LinkBox className="menu-link">
-                <LinkOverlay href="/reason">All</LinkOverlay>
+                <LinkOverlay href="/reasons/all">All</LinkOverlay>
               </LinkBox>
               <LinkBox className="menu-link">
-                <LinkOverlay href="/reason/create">Create</LinkOverlay>
+                <LinkOverlay href="/reasons/create">Create</LinkOverlay>
               </LinkBox>
             </AccordionPanel>
           </AccordionItem>

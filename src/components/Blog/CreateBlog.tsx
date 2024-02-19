@@ -26,7 +26,6 @@ const createBlogStyles = {
 };
 
 const CreateBlog: React.FC = () => {
-  //   const [allBlogs, setAllBlogs] = useState();
   const [unregisteredInputError, setUnregisteredInputError] = useState({
     description: '',
     thumbnail: '',
@@ -190,6 +189,10 @@ const CreateBlog: React.FC = () => {
           selectedOptionId={isBlogPostEditable && blogPostEditable.category_id}
           validation={{ required: 'Category field is required' }}
         />
+        <p>
+          {typeof errors.category_id?.message === 'string' &&
+            errors.category_id?.message}
+        </p>
         <CustomEditor
           onChange={(data) => setBlogContent(data)}
           data={blogId && blogPostEditable ? blogPostEditable.html : ''}

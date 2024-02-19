@@ -16,7 +16,6 @@ import { useRef, useState } from 'react';
 import StyledButton from '../common/Button';
 import { createImageSrc } from 'src/service/globalService';
 import CustomEditor from '../common/CustomEditor';
-import { DevTool } from '@hookform/devtools';
 
 const ProductCreateStyles = {
   form: {
@@ -68,7 +67,7 @@ const ProductCreate: React.FC = () => {
       description: productEditable?.description,
     },
   });
-  const { register, handleSubmit, control, formState } = form;
+  const { register, handleSubmit, formState } = form;
   const { errors } = formState;
 
   const { data: productCategories } = useQuery({
@@ -324,7 +323,6 @@ const ProductCreate: React.FC = () => {
         />
       </form>
       <p>{createProductResponse}</p>
-      <DevTool control={control} id="bla" />
     </ProtectedRouteOutletLayout>
   );
 };

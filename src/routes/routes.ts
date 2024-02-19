@@ -18,3 +18,23 @@ export const PRODUCT_ROUTE = '/api/product/:id';
 export const buildProductRoute = (id: string) => {
   return PRODUCT_ROUTE.replace(':id', id);
 };
+
+export const RANKS_ROUTE = '/api/ranks/';
+export const RANK_ROUTE = '/api/ranks/:id';
+export const buildRankRoute = (id: string) => {
+  return RANK_ROUTE.replace(':id', id);
+};
+
+export const REASONS_ROUTE = '/api/reasons';
+export const REASON_ROUTE = '/api/reasons/:id';
+export const buildReasonRoute = (id: string) => {
+  return REASON_ROUTE.replace(':id', id);
+};
+
+export const GALLERY_ROUTE = '/api/gallery';
+
+export const PRICINGS_ROUTE = '/api/pricings';
+export const PRICING_ROUTE = '/api/pricings/:id';
+export const buildPricingRoute = (id: string) => {
+  return PRICING_ROUTE.replace(':id', id);
+};

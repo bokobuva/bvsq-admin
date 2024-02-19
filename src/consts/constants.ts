@@ -9,3 +9,14 @@ export const INITIAL_USER: Admin = {
 };
 
 export const SHORT_DESCRIPTION_MAX_LENGTH = 255;
+
+export const REASON_TYPES = [
+  {
+    id: 'experience',
+    name: 'experience',
+  },
+  {
+    id: 'promotion',
+    name: 'promotion',
+  },
+];

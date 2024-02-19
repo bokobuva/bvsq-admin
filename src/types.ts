@@ -26,7 +26,7 @@ export interface Cateogory {
 }
 
 export interface SelectOption {
-  id: number;
+  id: number | string;
   name: string;
 }
 
@@ -86,4 +86,43 @@ export interface Product {
 
 export interface ReactHookFormValidationObject {
   required?: string;
+}
+
+export interface RankRaw {
+  id: number;
+  name: string;
+  image: string;
+  order: number;
+  minimum_experience: number;
+  requirements: string;
+}
+
+export interface Rank {
+  id: number;
+  name: string;
+  image: string;
+  order: number;
+  minimumExperience: number;
+  requirements: string;
+}
+
+export interface Reason {
+  id: number;
+  name: string;
+  type: 'experience' | 'promotion';
+}
+
+export interface PricingTag {
+  name: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Pricing {
+  id: number;
+  header: string;
+  type: string;
+  order: number;
+  tags: PricingTag[];
+  price: number;
 }

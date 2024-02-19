@@ -11,3 +11,24 @@ export const EDIT_PRODUCT_PATH = '/product/edit/:id';
 export const buildEditProductPath = (id: number) => {
   return EDIT_PRODUCT_PATH.replace(':id', id.toString());
 };
+
+export const ALL_RANKS_PATH = '/ranks/all';
+export const CREATE_RANK_PATH = '/ranks/create';
+export const EDIT_RANK_PATH = '/ranks/edit/:id';
+export const buildEditRankPath = (id: number) => {
+  return EDIT_RANK_PATH.replace(':id', id.toString());
+};
+
+export const ALL_REASONS_PATH = '/reasons/all';
+export const CREATE_REASON_PATH = '/reasons/create';
+export const EDIT_REASON_PATH = '/reasons/edit/:id';
+export const buildEditReasonPath = (id: number) => {
+  return EDIT_REASON_PATH.replace(':id', id.toString());
+};
+
+export const ALL_PRICINGS_PATH = '/pricings/all';
+export const CREATE_PRICING_PATH = '/pricings/create';
+export const EDIT_PRICING_PATH = '/pricings/edit/:id';
+export const buildEditPricingPath = (id: number) => {
+  return EDIT_PRICING_PATH.replace(':id', id.toString());
+};
