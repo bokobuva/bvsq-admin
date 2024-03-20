@@ -147,7 +147,13 @@ const Navigation: React.FC = () => {
             </h2>
             <AccordionPanel pb={4}>
               <LinkBox className="menu-link">
-                <LinkOverlay href="/member">All</LinkOverlay>
+                <LinkOverlay href="/members/all">All</LinkOverlay>
+              </LinkBox>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/members/suspended">Suspended</LinkOverlay>
+              </LinkBox>
+              <LinkBox className="menu-link">
+                <LinkOverlay href="/members/create">Create</LinkOverlay>
               </LinkBox>
             </AccordionPanel>
           </AccordionItem>

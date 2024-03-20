@@ -24,6 +24,9 @@ import AllReasons from './components/Reason/AllReasons.tsx';
 import CreateReason from './components/Reason/CreateReason.tsx';
 import CreatePricing from './components/Pricing/CreatePricing.tsx';
 import AllPricings from './components/Pricing/AllPricings.tsx';
+import AllMembers from './components/Member/AllMembers.tsx';
+import CreateMember from './components/Member/CreateMember.tsx';
+import SuspendedMembers from './components/Member/SuspendedMembers.tsx';
 const theme = extendTheme({
   colors: colors,
   icons: icons,
@@ -90,6 +93,14 @@ const router = createBrowserRouter([
           { path: 'all', element: <AllReasons /> },
           { path: 'create', element: <CreateReason /> },
           { path: 'edit/:reasonId', element: <CreateReason /> },
+        ],
+      },
+      {
+        path: 'members',
+        children: [
+          { path: 'all', element: <AllMembers /> },
+          { path: 'suspended', element: <SuspendedMembers /> },
+          { path: 'create', element: <CreateMember /> },
         ],
       },
     ],

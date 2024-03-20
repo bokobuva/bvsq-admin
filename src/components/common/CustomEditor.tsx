@@ -9,9 +9,21 @@ const customEditorStyles = {
     fontSize: 'inherit',
   },
   '& .ck-content': {
-    'h1, h2, h3, h4, h5, h6': {
-      fontSize: 'bokoKakoKeKaze',
-      fontWeight: 'bokoKakoKeKaze',
+    h1: {
+      fontSize: '32px',
+      fontWeight: 'bold',
+    },
+    h2: {
+      fontSize: '24px',
+      fontWeight: 'bold',
+    },
+    h3: {
+      fontSize: '20px',
+      fontWeight: 'bold',
+    },
+    h4: {
+      fontSize: '16px',
+      fontWeight: 'bold',
     },
   },
 };

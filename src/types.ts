@@ -126,3 +126,29 @@ export interface Pricing {
   tags: PricingTag[];
   price: number;
 }
+
+export interface MemberRaw {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  image: string;
+  last_active: string;
+  experience: number;
+  level: number;
+  games_played: number;
+  date_joined: string;
+}
+
+export interface Member {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  image: string;
+  lastActive: string;
+  experience: number;
+  level: number;
+  gamesPlayed: number;
+  dateJoined: string;
+}

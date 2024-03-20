@@ -32,3 +32,10 @@ export const EDIT_PRICING_PATH = '/pricings/edit/:id';
 export const buildEditPricingPath = (id: number) => {
   return EDIT_PRICING_PATH.replace(':id', id.toString());
 };
+
+export const ALL_MEMBERS_PATH = '/members/all';
+export const CREATE_MEMBERS_PATH = '/members/create';
+export const EDIT_MEMBER_PATH = '/members/edit/:id';
+export const buildEditMemberPath = (id: number) => {
+  return EDIT_MEMBER_PATH.replace(':id', id.toString());
+};

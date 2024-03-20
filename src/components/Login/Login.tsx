@@ -60,7 +60,7 @@ const Login: React.FC = () => {
       })
       .then((response) => {
         store.setAdmin(response.data);
-        navigate('/pricing');
+        navigate('/blog/all');
       })
 
       .catch((error) => {

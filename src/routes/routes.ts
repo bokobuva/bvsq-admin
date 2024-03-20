@@ -38,3 +38,18 @@ export const PRICING_ROUTE = '/api/pricings/:id';
 export const buildPricingRoute = (id: string) => {
   return PRICING_ROUTE.replace(':id', id);
 };
+
+export const MEMBERS_ROUTE = '/api/admin/members';
+export const MEMBER_ROUTE = '/api/admin/members/:id';
+export const buildMemberRoute = (id: string) => {
+  return MEMBER_ROUTE.replace(':id', id);
+};
+export const SUSPEND_MEMBER_ROUTE = '/api/admin/members/:id/trash';
+export const buildSuspendMemberRoute = (id: string) => {
+  return SUSPEND_MEMBER_ROUTE.replace(':id', id);
+};
+export const RESTORE_MEMBER_ROUTE = '/api/admin/members/:id/restore';
+export const buildRestoreMemberRoute = (id: string) => {
+  return RESTORE_MEMBER_ROUTE.replace(':id', id);
+};
+export const SUSPENDED_MEMBERS_ROUTE = '/api/admin/members/trashed';
