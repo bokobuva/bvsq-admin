@@ -174,7 +174,7 @@ export interface MemberRequestRaw {
   created_at: string;
   updated_at: string;
   status: PromotionStatus | null;
-  type: string;
+  type: PromotionType;
   user: MemberRaw;
   reasons: ReasonExtended[];
 }

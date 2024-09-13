@@ -122,7 +122,7 @@ const SuspendedMembers: React.FC = () => {
                   <Td>{member.role}</Td>
                   <Td>{member.lastActive}</Td>
                   <Td>{member.experience}</Td>
-                  <Td>{member.level}</Td>
+                  <Td>{member.rank}</Td>
                   <Td>{member.gamesPlayed}</Td>
                   <Td>{member.dateJoined}</Td>
                   <Td>
