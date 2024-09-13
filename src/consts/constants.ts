@@ -20,3 +20,13 @@ export const REASON_TYPES = [
     name: 'promotion',
   },
 ];
+
+export enum PromotionStatus {
+  approved = 'approved',
+  denied = 'denied',
+}
+
+export enum PromotionType {
+  experience = 'experience',
+  promotion = 'promotion',
+}

@@ -13,7 +13,14 @@ const inputStyles = {
 
 interface StyledInputProps {
   label: string;
-  type: 'email' | 'text' | 'radio' | 'checkbox' | 'submit' | 'password';
+  type:
+    | 'email'
+    | 'text'
+    | 'radio'
+    | 'checkbox'
+    | 'submit'
+    | 'password'
+    | 'number';
   styles?: SystemStyleObject;
   register: UseFormRegister<FieldValues>;
   name: string;

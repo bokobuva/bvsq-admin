@@ -1,3 +1,5 @@
+import { PromotionStatus, PromotionType } from './consts/constants';
+
 export interface Admin {
   name: string;
   email: string;
@@ -135,7 +137,8 @@ export interface MemberRaw {
   image: string;
   last_active: string;
   experience: number;
-  level: number;
+  rank: number;
+  rank_emblem: string;
   games_played: number;
   date_joined: string;
 }
@@ -148,7 +151,47 @@ export interface Member {
   image: string;
   lastActive: string;
   experience: number;
-  level: number;
+  rank: number;
   gamesPlayed: number;
   dateJoined: string;
+  rankEmblem: string;
+}
+
+interface Pivot {
+  memrber_request_id: number;
+  reason_id: number;
+}
+
+export interface ReasonExtended extends Reason {
+  created_at: string;
+  updated_at: string;
+  pivot: Pivot;
+}
+
+export interface MemberRequestRaw {
+  id: number;
+  user_id: number;
+  created_at: string;
+  updated_at: string;
+  status: PromotionStatus | null;
+  type: string;
+  user: MemberRaw;
+  reasons: ReasonExtended[];
+}
+
+export interface MemberRequest {
+  id: number;
+  userId: number;
+  createdAt: string;
+  updatedAt: string;
+  status: PromotionStatus | null;
+  type: PromotionType;
+  user: Member;
+  reasons: ReasonExtended[];
+}
+
+export interface MemberRequestResponseDto {
+  request_id: number;
+  status: PromotionStatus;
+  experience: number | null;
 }

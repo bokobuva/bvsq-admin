@@ -90,6 +90,7 @@ const AllPricings: React.FC = () => {
               <Th>Type</Th>
               <Th>Price</Th>
               <Th>Order</Th>
+              <Th>Tags</Th>
               <Th>Action</Th>
             </Tr>
           </Thead>

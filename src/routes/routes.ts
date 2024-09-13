@@ -53,3 +53,6 @@ export const buildRestoreMemberRoute = (id: string) => {
   return RESTORE_MEMBER_ROUTE.replace(':id', id);
 };
 export const SUSPENDED_MEMBERS_ROUTE = '/api/admin/members/trashed';
+
+export const PROMOTION_REQUESTS_ROUTE = '/api/members/request';
+export const PROMOTE_ROUTE = '/api/members/request/respond';
