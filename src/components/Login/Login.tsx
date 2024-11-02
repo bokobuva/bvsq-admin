@@ -73,7 +73,7 @@ const Login: React.FC = () => {
       .get('/api/session')
       .then((response) => {
         store.setAdmin(response.data);
-        navigate('/pricing');
+        navigate('/blog/all');
       })
       .catch(() => {
         store.setAdmin(INITIAL_USER);

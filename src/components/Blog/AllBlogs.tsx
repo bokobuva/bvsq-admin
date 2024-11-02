@@ -40,6 +40,7 @@ const AllBlogs: React.FC = () => {
       const allBlogPosts = await axios
         .get(BLOGS_ROUTE)
         .then((response) => {
+          console.log(response.data);
           const mappedBlogPosts = blogPostMapper(response.data);
           return mappedBlogPosts;
         })
